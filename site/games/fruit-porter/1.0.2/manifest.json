@@ -1,0 +1,11 @@
+{
+  "id": "fruit-porter",
+  "version": "1.0.2",
+  "name": "水果搬運工",
+  "description": "把擠在攤位上的水果籃沿箭頭開出去，停到籃位接住轉盤送來的同色水果，裝滿就送走。共 100 關，越後面越需要先想好開籃順序。",
+  "category": "puzzle",
+  "badge": "開發測試",
+  "testOnly": true,
+  "maxScore": 100,
+  "maxDurationMs": 3600000
+}
