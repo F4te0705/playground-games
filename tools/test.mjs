@@ -7,9 +7,11 @@ try{
   const dir=path.join(tmp,'site/games/check-game',version);fs.mkdirSync(dir,{recursive:true});
   fs.writeFileSync(path.join(dir,'manifest.json'),JSON.stringify({...g,id:'check-game',version,testOnly,category:'reaction'}));
   fs.writeFileSync(path.join(dir,'index.html'),'<!doctype html><title>test</title>');
+  if(version==='1.0.0')fs.writeFileSync(path.join(dir,'cover.webp'),Buffer.from('fixture'));
  }
  execFileSync(process.execPath,[path.resolve('tools/build.mjs')],{cwd:tmp});
  const rows=JSON.parse(fs.readFileSync(path.join(tmp,'dist/catalog.json')));
  assert.deepEqual(rows.map(x=>[x.version,x.testOnly]),[['1.0.0',false],['1.0.2',true]]);
- console.log('Production version retained during staged updates');
+ assert.equal(rows[0].cover,'cover.webp');assert.equal(rows[1].cover,undefined);assert.ok(fs.existsSync(path.join(tmp,'dist/games/check-game/1.0.0/cover.webp')));
+ console.log('Production version retained during staged updates and cover discovered only for its own version');
 }finally{fs.rmSync(tmp,{recursive:true,force:true});}
