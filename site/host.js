@@ -12,7 +12,7 @@ export function mount(frame,game,dispatch){
  u.searchParams.set('session',session);u.searchParams.set('parentOrigin',location.origin);
  const listener=e=>{if(closed||connected||e.source!==frame.contentWindow||e.origin!=='null'||e.data?.type!=='ARCADE_READY'||e.data?.session!==session)return;
  connected=true;channel=new MessageChannel();channel.port1.onmessage=async e=>{const d=e.data;
- if(closed||!Number.isSafeInteger(d?.id)||d.id<=last||++count>200||!['balance','hint','progress','score','ranking','exit'].includes(d.op))return;
+ if(closed||!Number.isSafeInteger(d?.id)||d.id<=last||++count>200||!['balance','hint','progress','getProgress','score','ranking','exit'].includes(d.op))return;
  last=d.id;try{const value=await dispatch(d.op,d.value);if(!closed)channel.port1.postMessage({id:d.id,ok:true,value});}catch{if(!closed)channel.port1.postMessage({id:d.id,ok:false,error:'操作未完成'});}};
  frame.contentWindow.postMessage({type:'ARCADE_CONNECT',session},'*',[channel.port2]);};
  window.addEventListener('message',listener);frame.setAttribute('sandbox','allow-scripts');frame.referrerPolicy='no-referrer';frame.src=u.href;
