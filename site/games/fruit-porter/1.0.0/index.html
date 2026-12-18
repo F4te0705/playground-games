@@ -172,7 +172,7 @@ button:focus-visible{outline:3px solid #ffd54f;outline-offset:2px}
 <div class="mask" id="mask"><div class="card" id="card"></div></div>
 <div id="toast"></div>
 
-<script src="../../../sdk.js"></script>
+<script src="../../../sdk-v1.3.js"></script>
 <script src="arcade-bridge.js"></script>
 <script>
 {
@@ -770,7 +770,7 @@ function pay(k){
   async a=>{
    if(modalBusy)return;modalBusy=true;
    if(a=='no'){closeCard();res(false);return}
-   if(a=='tok'){const r=await Arcade.spendTokens(cost,it.n);setBal(r.balance);if(r.ok){closeCard();res(true)}else{modalBusy=false;toast(Arcade.canSpend&&!Arcade.canSpend(cost)?'這次遊玩的代幣補貨已用過':'代幣不足')}return}
+   if(a=='tok'){const r=await Arcade.spendTokens(cost,it.n);setBal(r.balance);if(r.ok){closeCard();res(true)}else{modalBusy=false;toast(Arcade.platform?(r.balance<cost?'代幣不足':'扣款沒有完成，可以再試一次'):'代幣不足')}return}
    if(a=='ad'){if(!adLeft()){modalBusy=false;return}closeCard();const ok=await Arcade.showAd();if(ok){prog.adDay=today();saveProg()}else toast('廣告沒看完，沒有取得道具');res(!!ok)}
   });
  })}
