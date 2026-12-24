@@ -1,0 +1,11 @@
+{
+  "id": "sheep-pen",
+  "version": "1.0.0",
+  "name": "牧場圍羊圈",
+  "description": "沿著木樁架起柵欄，依格子裡的數字圍成唯一一個大圈，把羊圍在裡面、狼窩留在外面。天黑前沒圍好，野狼就會跑進來把羊吃光。共 100 關。",
+  "category": "puzzle",
+  "badge": "開發測試",
+  "testOnly": true,
+  "maxScore": 100,
+  "maxDurationMs": 3600000
+}
