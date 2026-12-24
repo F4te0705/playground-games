@@ -1,0 +1,11 @@
+{
+  "id": "plug-and-socket",
+  "version": "1.0.1",
+  "name": "通電大作戰",
+  "description": "拖著插頭走過木地板，插進同號碼的插座，電線不能交叉，每一格地板都要走線。插好以後電器就會動起來。共 100 關，從 4×4 的小套房到 10×9 的智慧豪宅。",
+  "category": "puzzle",
+  "badge": "新遊戲",
+  "testOnly": false,
+  "maxScore": 100,
+  "maxDurationMs": 3600000
+}
